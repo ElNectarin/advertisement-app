@@ -1,33 +1,78 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from "expo-router";
+import React from "react";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabsLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+    <Tabs screenOptions={{ headerShown: false }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Поиск",
+          tabBarActiveTintColor: "#000",
+          tabBarIcon: ({ focused }) => (
+            <Ionicons
+              name="search"
+              size={25}
+              color={focused ? "#000" : "#8e8e8f"}
+            />
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="favourites/index"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Избранное",
+          tabBarActiveTintColor: "#000",
+          tabBarIcon: ({ focused }) => (
+            <Ionicons
+              name="heart"
+              size={25}
+              color={focused ? "#000" : "#8e8e8f"}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="advertisement/index"
+        options={{
+          title: "Объявления",
+          tabBarActiveTintColor: "#000",
+          tabBarIcon: ({ focused }) => (
+            <Ionicons
+              name="newspaper"
+              size={25}
+              color={focused ? "#000" : "#8e8e8f"}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="messages/index"
+        options={{
+          title: "Сообщения",
+          tabBarActiveTintColor: "#000",
+          tabBarIcon: ({ focused }) => (
+            <Ionicons
+              name="paper-plane"
+              size={25}
+              color={focused ? "#000" : "#8e8e8f"}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile/index"
+        options={{
+          title: "Профиль",
+          tabBarActiveTintColor: "#000",
+          tabBarIcon: ({ focused }) => (
+            <Ionicons
+              name="person"
+              size={25}
+              color={focused ? "#000" : "#8e8e8f"}
+            />
+          ),
         }}
       />
     </Tabs>
